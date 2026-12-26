@@ -10,7 +10,7 @@ import { safeFetchText } from "../security/safe-fetch";
 import type { AdapterResult } from "./types";
 
 const ENDPOINT =
-  "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_South_Asia_24h.csv";
+  "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_South_Asia_24h.csv";
 
 export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
   const checkedAt = nowUtcIso();
@@ -20,7 +20,7 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
       events: [],
       health: {
         sourceId: "nasa_firms_csv",
-        sourceName: "NASA FIRMS VIIRS South Asia (24h)",
+        sourceName: "NASA FIRMS NOAA-20 VIIRS (24h)",
         category: "satellite",
         status: "offline",
         reliabilityTier: "tier_2_scientific",
@@ -49,39 +49,13 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
   const idxTime = header.indexOf("acq_time");
   const idxConf = header.indexOf("confidence");
 
-  if (idxLat < 0 || idxLng < 0) {
-    return {
-      events: [],
-      health: {
-        sourceId: "nasa_firms_csv",
-        sourceName: "NASA FIRMS VIIRS South Asia (24h)",
-        category: "satellite",
-        status: "degraded",
-        reliabilityTier: "tier_2_scientific",
-        endpointUrl: ENDPOINT,
-        requiresAuth: false,
-        configured: true,
-        lastCheckedUtc: checkedAt,
-        latencyMs: res.latencyMs,
-        eventCount: 0,
-        errorMessage: "Unexpected CSV header format",
-        pollIntervalMinutes: 60,
-        dataLatencyNote: "Delayed satellite pass (30–180 min)",
-        coverageNote: "South Asia thermal anomalies",
-        licenseNote: "NASA EOSDIS Open Data"
-      }
-    };
-  }
-
-  // Cap at 45 high-confidence anomalies so map stays responsive on low-end Android devices
-  for (let i = 1; i < lines.length && events.length < 45; i++) {
+  for (let i = 1; i < lines.length && events.length < 40; i++) {
     const cols = lines[i]!.split(",");
     const lat = Number(cols[idxLat]);
     const lng = Number(cols[idxLng]);
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || !isWithinIndiaBbox(lat, lng)) continue;
-
     const conf = String(cols[idxConf] ?? "nominal").toLowerCase();
-    if (conf === "low" || conf === "l") continue;
+    if (conf !== "high" && conf !== "h" && conf !== "nominal" && conf !== "n") continue;
 
     const bright = idxBright >= 0 ? Number(cols[idxBright]) : undefined;
     const acqDate = idxDate >= 0 ? cols[idxDate] : new Date().toISOString().slice(0, 10);
@@ -92,14 +66,14 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
 
     const prov = {
       sourceId: "nasa_firms_csv",
-      sourceName: "NASA FIRMS VIIRS (S-NPP)",
+      sourceName: "NASA FIRMS VIIRS (NOAA-20)",
       sourceUrl: "https://firms.modaps.eosdis.nasa.gov/map/",
-      sourceEventId: `viirs-${acqDate}-${acqTimeRaw}-${lat.toFixed(3)}-${lng.toFixed(3)}`,
+      sourceEventId: `j1-viirs-${acqDate}-${acqTimeRaw}-${lat.toFixed(3)}-${lng.toFixed(3)}`,
       reliabilityTier: "tier_2_scientific" as const,
       publishedAtUtc: observedAtUtc,
       observedAtUtc,
       ingestedAtUtc,
-      latencyNote: "Delayed satellite thermal detection (30–180 min); may include agricultural fires"
+      latencyNote: "Delayed satellite pass (30–180 min); includes agricultural/industrial thermal spots"
     };
 
     events.push({
@@ -107,7 +81,7 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
       fingerprint: buildEventFingerprint("forest_fire", lat, lng, observedAtUtc),
       category: "forest_fire",
       title: `Thermal Hotspot Detected (${nearest.name})`,
-      summary: `VIIRS satellite thermal anomaly (${conf} confidence)${bright ? `, brightness ${bright.toFixed(1)} K` : ""}. Note: satellite hotspots include agricultural stubble or industrial flares.`,
+      summary: `NOAA-20 VIIRS thermal anomaly (${conf} confidence)${bright ? `, brightness ${bright.toFixed(1)} K` : ""}. Satellite hotspots include agricultural stubble or industrial flares.`,
       alertLevel: conf === "high" || conf === "h" ? "watch" : "advisory",
       verificationStatus: "confirmed_observation",
       location: { lat, lng },
@@ -126,7 +100,7 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
       primarySource: prov,
       sources: [prov],
       safetyActions: DISASTER_META.forest_fire.safetyActionsEn,
-      tags: ["satellite", "viirs", "delayed-pass", "thermal-anomaly"]
+      tags: ["satellite", "viirs", "noaa-20", "delayed-pass"]
     });
   }
 
@@ -134,7 +108,7 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
     events,
     health: {
       sourceId: "nasa_firms_csv",
-      sourceName: "NASA FIRMS VIIRS South Asia (24h)",
+      sourceName: "NASA FIRMS NOAA-20 VIIRS (24h)",
       category: "satellite",
       status: "online",
       reliabilityTier: "tier_2_scientific",
@@ -146,8 +120,8 @@ export async function fetchNasaFirmsFires(): Promise<AdapterResult> {
       latencyMs: res.latencyMs,
       eventCount: events.length,
       pollIntervalMinutes: 60,
-      dataLatencyNote: "Delayed satellite pass (30–180 min; NOT instantaneous)",
-      coverageNote: "South Asia active thermal anomalies (capped to top 45 for mobile performance)",
+      dataLatencyNote: `Delayed satellite pass (30–180 min); ${Math.max(0, lines.length - 1)} raw South Asia spots sampled`,
+      coverageNote: "South Asia active thermal anomalies (capped to top 40 for mobile performance)",
       licenseNote: "NASA EOSDIS Open Data — Attribution Required"
     }
   };
