@@ -1,0 +1,65 @@
+text,category,region,year
+"Strong earthquake of magnitude 5.4 jolts Chamoli Uttarakhand tremors felt in Dehradun",earthquake,North,2023
+"Mild earthquake M3.8 recorded near Kutch Bhuj Gujarat by seismological network",earthquake,West,2023
+"Deep seismic tremor M6.1 hits Andaman and Nicobar Islands no tsunami warning issued",earthquake,Islands,2024
+"Earthquake of magnitude 4.2 strikes Imphal Manipur residents rush outdoors",earthquake,Northeast,2024
+"Moderate earthquake M4.9 near Uttarkashi Uttarakhand minor cracks reported in walls",earthquake,North,2025
+"Seismic tremor M3.5 felt in Delhi NCR epicentre near Gurugram Haryana",earthquake,North,2025
+"Aftershock M4.4 hits Nicobar region following earlier deep ocean earthquake",earthquake,Islands,2025
+"Earthquake M5.1 reported along Arunachal Pradesh border region no casualties",earthquake,Northeast,2026
+"Severe Brahmaputra river flooding submerges Kaziranga villages in Assam",flood,Northeast,2023
+"Kosi river breaches embankment forcing evacuation across Darbhanga Bihar",flood,East,2023
+"Yamuna water level crosses danger mark flooding low lying areas of Delhi",flood,North,2024
+"Flash flood sweeps away footbridge near Mandi Himachal Pradesh after heavy rain",flood,North,2024
+"Red alert for river flooding in Wayanad and Thrissur districts of Kerala",flood,South,2024
+"Urban flooding disrupts suburban local trains and underpasses in Mumbai",flood,West,2025
+"Floodwaters enter residential colonies across Vijayawada Andhra Pradesh",flood,South,2025
+"CWC issues flood warning as Ganga rises above danger level in Patna Bihar",flood,East,2026
+"Severe cyclonic storm approaches Odisha coast winds expected to reach 140 kmph",cyclone,East,2023
+"IMD issues cyclone warning for Puri Balasore and Kendrapara districts",cyclone,East,2023
+"Arabian Sea depression intensifies into cyclone near Porbandar Gujarat coast",cyclone,West,2024
+"Fishermen asked not to venture into Bay of Bengal ahead of cyclone landfall",cyclone,East,2024
+"Storm surge alert sounded in Chennai and Nagapattinam ahead of cyclonic storm",cyclone,South,2025
+"Very severe cyclone crosses West Bengal Sundarbans coastline uprooting trees",cyclone,East,2025
+"Coastal evacuation ordered in Ganjam Odisha before cyclone makes landfall",cyclone,East,2025
+"Deep depression over Bay of Bengal likely to intensify into cyclone near Andhra coast",cyclone,South,2026
+"Massive forest fire erupts in pine forests near Nainital Uttarakhand",forest_fire,North,2023
+"NASA VIIRS detects multiple active wildfire hotspots across Similipal Odisha",forest_fire,East,2023
+"Dry heat sparks forest blaze in Bandipur tiger reserve Karnataka",forest_fire,South,2024
+"Forest fire spreads across hill slopes near Shimla Himachal Pradesh smoke haze visible",forest_fire,North,2024
+"Wildfire containment teams deployed in Garhwal forest division Uttarakhand",forest_fire,North,2025
+"Thermal anomaly cluster detected by satellite inside Tadoba forest Maharashtra",forest_fire,West,2025
+"Dry winds fan hillside wildfire near Aizawl Mizoram residents alerted",forest_fire,Northeast,2025
+"Active fire spots reported near Nilgiris forest range Tamil Nadu",forest_fire,South,2026
+"Heavy monsoon rains trigger massive landslide blocking Rishikesh Badrinath highway",landslide,North,2023
+"Debris slide hits hill settlement in Idukki Kerala rescue teams deployed",landslide,South,2023
+"Mudslide damages road connectivity near Gangtok Mangan Sikkim",landslide,Northeast,2024
+"Slope failure near Ramban Jammu Srinagar national highway halts traffic",landslide,North,2024
+"Rockfall and landslide alert issued for Ratnagiri and Raigad Western Ghats",landslide,West,2025
+"Rain induced landslide buries stretch of highway in Kodagu Karnataka",landslide,South,2025
+"Landslide blocks access road to Kullu Manali after continuous downpour",landslide,North,2025
+"Slope cracks force precautionary evacuation in Joshimath Chamoli Uttarakhand",landslide,North,2026
+"Severe heatwave conditions grip Jaipur Jodhpur and Barmer Rajasthan 46 degrees",heatwave,West,2023
+"IMD issues orange heatwave warning for Delhi Haryana and west Uttar Pradesh",heatwave,North,2024
+"Prolonged heatwave pushes maximum temperature above 45C in Nagpur Maharashtra",heatwave,West,2024
+"Heat stroke advisory released for coastal Andhra Pradesh and Telangana",heatwave,South,2024
+"Extreme daytime heat alert issued for Ahmedabad and Gandhinagar Gujarat",heatwave,West,2025
+"Night warm spell and severe heatwave forecast across Jhansi and Kanpur UP",heatwave,North,2025
+"Heatwave warning continues over Vidarbha and central Madhya Pradesh",heatwave,West,2025
+"High humidity heat advisory issued for Bhubaneswar Odisha",heatwave,East,2026
+"Air quality index enters severe category in Delhi NCR PM2.5 exceeds 350",air_pollution,North,2023
+"Dense smog blankets Gurugram Noida and Faridabad schools shift online",air_pollution,North,2024
+"Hazardous particulate pollution spikes across Patna and Kanpur winter inversion",air_pollution,East,2024
+"CAMS satellite aerosol model shows very poor AQI across Indo Gangetic plain",air_pollution,North,2025
+"Visibility drops sharply in Chandigarh amid severe PM10 and PM2.5 levels",air_pollution,North,2025
+"Thick haze degrades air quality in Kolkata to very poor category",air_pollution,East,2025
+"Construction dust and calm winds push Mumbai AQI into poor zone",air_pollution,West,2025
+"Severe winter air pollution advisory issued across Delhi NCR region",air_pollution,North,2026
+"IMD warns of severe thunderstorm with lightning and squall winds over Bihar",severe_thunderstorm,East,2023
+"Intense lightning strikes reported during evening thunderstorm in Jharkhand",severe_thunderstorm,East,2024
+"Dust storm and squall gusts hit western Uttar Pradesh and Delhi NCR",severe_thunderstorm,North,2024
+"Hailstorm and thunder squall damage crops in Nashik Maharashtra",severe_thunderstorm,West,2024
+"Thunderstorm warning with gusty winds issued for Bengaluru Karnataka",severe_thunderstorm,South,2025
+"Orange alert for lightning and severe thunderstorm in Telangana",severe_thunderstorm,South,2025
+"Nor wester Kalbaishakhi thunderstorm lashes Kolkata and South Bengal",severe_thunderstorm,East,2025
+"Severe convective storm with frequent lightning expected over Assam",severe_thunderstorm,Northeast,2026

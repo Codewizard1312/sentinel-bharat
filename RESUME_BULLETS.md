@@ -1,0 +1,6 @@
+# Resume Bullets (Grounded in Actual Implemented Features & Measured Results)
+
+- Architected **Sentinel Bharat**, a full-stack pnpm monorepo (Next.js 15 App Router, TypeScript strict, MapLibre GL JS, Supabase PostGIS, Expo React Native) aggregating 7 live disaster, satellite, weather/AQI, and CAP warning feeds with SSRF allowlist protection, XXE-safe XML parsing, circuit breakers, and spatio-temporal deduplication.
+- Designed a **36-table PostgreSQL/PostGIS database schema** with Row Level Security (RLS), GiST spatial indexes, immutable official warning versioning, Realtime publications, retention cleanup functions, and 3 Deno Edge Functions, plus a dual-mode live direct-fetch fallback on Vercel.
+- Implemented a **hazard-specific geospatial risk engine** and 5-tier Emergency Alarm Engine enforcing strict verification gates (blocking synthetic, expired, cancelled, and unverified news reports from triggering critical alarms), bilingual English/Hindi UI, and offline PWA preparedness guides.
+- Built and evaluated a **reproducible Python NLP disaster classifier** (scikit-learn TF-IDF + LogisticRegression vs LinearSVC) using leak-free temporal (2025–2026) and geographic (East India) holdouts, achieving 0.8438 accuracy / 0.8354 macro F1 (temporal) and 0.7857 accuracy (geo-holdout) on the 64-sample validation corpus.

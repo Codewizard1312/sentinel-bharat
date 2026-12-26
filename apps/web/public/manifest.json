@@ -1,0 +1,21 @@
+{
+  "name": "Sentinel Bharat — Disaster Intelligence",
+  "short_name": "Sentinel Bharat",
+  "description": "Detect Early. Alert Instantly. Protect Lives. Independent India-focused disaster monitoring & emergency warning platform.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#060c18",
+  "theme_color": "#060c18",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "categories": ["weather", "news", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Live Disaster Map", "short_name": "Map", "url": "/map" },
+    { "name": "Emergency Contacts (112)", "short_name": "Emergency", "url": "/emergency" },
+    { "name": "Official Warnings", "short_name": "Warnings", "url": "/warnings" }
+  ]
+}

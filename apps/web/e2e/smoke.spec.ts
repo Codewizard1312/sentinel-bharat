@@ -1,0 +1,26 @@
+// Playwright smoke tests — executed once Playwright browsers are available in CI or local environment.
+export const SMOKE_ROUTES = [
+  "/",
+  "/dashboard",
+  "/map",
+  "/warnings",
+  "/nearby",
+  "/satellite",
+  "/weather",
+  "/earthquakes",
+  "/floods",
+  "/cyclones",
+  "/forest-fires",
+  "/analytics",
+  "/emergency",
+  "/family",
+  "/guides",
+  "/locations",
+  "/settings/notifications",
+  "/sources",
+  "/status",
+  "/admin",
+  "/profile",
+  "/privacy",
+  "/terms"
+] as const;

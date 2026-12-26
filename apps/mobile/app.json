@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Sentinel Bharat",
+    "slug": "sentinel-bharat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "sentinelbharat",
+    "backgroundColor": "#050a14",
+    "ios": {
+      "bundleIdentifier": "in.sentinelbharat.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Sentinel Bharat uses your location to calculate nearby disaster risk scores.",
+        "UIBackgroundModes": ["remote-notification"]
+      }
+    },
+    "android": {
+      "package": "in.sentinelbharat.app",
+      "adaptiveIcon": { "backgroundColor": "#050a14" },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "POST_NOTIFICATIONS", "VIBRATE"]
+    },
+    "plugins": ["expo-router", "expo-location", "expo-notifications", "expo-secure-store"]
+  }
+}

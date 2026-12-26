@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-navy-950: #050a14;
+  --color-navy-900: #08101f;
+  --color-navy-800: #0f1b33;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; background-color: #050a14; color: #f1f5f9; }
+html, body {
+  min-height: 100%;
+  background: radial-gradient(circle at 80% 0%, rgba(14,165,233,0.08), transparent 40%),
+              radial-gradient(circle at 10% 90%, rgba(239,68,68,0.06), transparent 35%),
+              #050a14;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.card-surface { background: rgba(11,20,38,0.82); border: 1px solid rgba(56,189,248,0.14); backdrop-filter: blur(12px); }
+.maplibregl-popup-content { background: #0b1426 !important; color: #f1f5f9 !important; border: 1px solid rgba(56,189,248,0.3) !important; border-radius: 12px !important; padding: 12px !important; }
+.maplibregl-popup-tip { border-top-color: #0b1426 !important; }
+.maplibregl-ctrl-attrib { background: rgba(5,10,20,0.78) !important; color: #94a3b8 !important; font-size: 10px !important; }
+.maplibregl-ctrl-attrib a { color: #38bdf8 !important; }

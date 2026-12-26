@@ -1,0 +1,40 @@
+name: Sentinel Bharat CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install web & shared dependencies
+        run: pnpm install --filter @sentinel/shared --filter @sentinel/web --no-frozen-lockfile
+      - name: Typecheck
+        run: pnpm --filter @sentinel/shared typecheck && pnpm --filter @sentinel/web typecheck
+      - name: Unit & security tests
+        run: pnpm --filter @sentinel/shared test && pnpm --filter @sentinel/web test
+      - name: Build production web app
+        run: pnpm --filter @sentinel/shared build && pnpm --filter @sentinel/web build
+
+  ml-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python ML dependencies
+        run: pip install -r ml/requirements.txt
+      - name: Run classifier training & temporal/geo evaluation
+        run: python ml/train_classifier.py

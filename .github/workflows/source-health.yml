@@ -1,0 +1,19 @@
+name: Scheduled Source Health Check
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check USGS Earthquake API
+        run: curl -fsS "https://earthquake.usgs.gov/fdsnws/event/1/version" | head -c 120
+      - name: Check NASA EONET v3
+        run: curl -fsS "https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=1" | head -c 120
+      - name: Check Open-Meteo API
+        run: curl -fsS "https://api.open-meteo.com/v1/forecast?latitude=28.6139&longitude=77.2090&current=temperature_2m" | head -c 120
+      - name: Check NDMA SACHET RSS (non-blocking)
+        run: curl -fsSL -m 15 "https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml" | head -c 120 || echo "NDMA SACHET unreachable from GH runner"

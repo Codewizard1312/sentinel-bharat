@@ -1,0 +1,543 @@
+{
+  "generated_at_utc": "2026-12-26T15:10:39.170816+00:00",
+  "dataset": {
+    "path": "ml/data/disaster_corpus.csv",
+    "total_samples": 64,
+    "classes": [
+      "air_pollution",
+      "cyclone",
+      "earthquake",
+      "flood",
+      "forest_fire",
+      "heatwave",
+      "landslide",
+      "severe_thunderstorm"
+    ],
+    "class_counts": {
+      "air_pollution": 8,
+      "cyclone": 8,
+      "earthquake": 8,
+      "flood": 8,
+      "forest_fire": 8,
+      "heatwave": 8,
+      "landslide": 8,
+      "severe_thunderstorm": 8
+    },
+    "temporal_split": {
+      "train_years": "2023-2024",
+      "train_n": 32,
+      "test_years": "2025-2026",
+      "test_n": 32
+    },
+    "geo_holdout": {
+      "test_region": "East",
+      "train_n": 50,
+      "test_n": 14
+    },
+    "note": "Curated small demonstration benchmark corpus for pipeline validation only. NOT a production accuracy claim."
+  },
+  "temporal_evaluation": {
+    "tfidf_logreg": {
+      "model": "tfidf_logreg",
+      "accuracy": 0.75,
+      "macro_f1": 0.7291,
+      "per_class": {
+        "air_pollution": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714,
+          "support": 5
+        },
+        "cyclone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "earthquake": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "flood": {
+          "precision": 0.3333,
+          "recall": 0.6667,
+          "f1": 0.4444,
+          "support": 3
+        },
+        "forest_fire": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "heatwave": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "landslide": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "severe_thunderstorm": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "errors": [
+        {
+          "text": "Floodwaters enter residential colonies across Vijayawada Andhra Pradesh",
+          "true": "flood",
+          "predicted": "heatwave"
+        },
+        {
+          "text": "Rockfall and landslide alert issued for Ratnagiri and Raigad Western Ghats",
+          "true": "landslide",
+          "predicted": "flood"
+        },
+        {
+          "text": "Rain induced landslide buries stretch of highway in Kodagu Karnataka",
+          "true": "landslide",
+          "predicted": "flood"
+        },
+        {
+          "text": "Slope cracks force precautionary evacuation in Joshimath Chamoli Uttarakhand",
+          "true": "landslide",
+          "predicted": "earthquake"
+        },
+        {
+          "text": "Extreme daytime heat alert issued for Ahmedabad and Gandhinagar Gujarat",
+          "true": "heatwave",
+          "predicted": "flood"
+        },
+        {
+          "text": "CAMS satellite aerosol model shows very poor AQI across Indo Gangetic plain",
+          "true": "air_pollution",
+          "predicted": "forest_fire"
+        },
+        {
+          "text": "Visibility drops sharply in Chandigarh amid severe PM10 and PM2.5 levels",
+          "true": "air_pollution",
+          "predicted": "flood"
+        },
+        {
+          "text": "Construction dust and calm winds push Mumbai AQI into poor zone",
+          "true": "air_pollution",
+          "predicted": "severe_thunderstorm"
+        }
+      ]
+    },
+    "tfidf_linear_svc": {
+      "model": "tfidf_linear_svc",
+      "accuracy": 0.8438,
+      "macro_f1": 0.8354,
+      "per_class": {
+        "air_pollution": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "cyclone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "earthquake": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "flood": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "forest_fire": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "heatwave": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 4
+        },
+        "landslide": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        },
+        "severe_thunderstorm": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "errors": [
+        {
+          "text": "Floodwaters enter residential colonies across Vijayawada Andhra Pradesh",
+          "true": "flood",
+          "predicted": "heatwave"
+        },
+        {
+          "text": "Rockfall and landslide alert issued for Ratnagiri and Raigad Western Ghats",
+          "true": "landslide",
+          "predicted": "severe_thunderstorm"
+        },
+        {
+          "text": "Slope cracks force precautionary evacuation in Joshimath Chamoli Uttarakhand",
+          "true": "landslide",
+          "predicted": "earthquake"
+        },
+        {
+          "text": "CAMS satellite aerosol model shows very poor AQI across Indo Gangetic plain",
+          "true": "air_pollution",
+          "predicted": "forest_fire"
+        },
+        {
+          "text": "Construction dust and calm winds push Mumbai AQI into poor zone",
+          "true": "air_pollution",
+          "predicted": "severe_thunderstorm"
+        }
+      ]
+    }
+  },
+  "geographic_holdout_evaluation": {
+    "model": "tfidf_linear_svc_geo_holdout",
+    "accuracy": 0.7857,
+    "macro_f1": 0.7197,
+    "per_class": {
+      "air_pollution": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "cyclone": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714,
+        "support": 5
+      },
+      "earthquake": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "forest_fire": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "heatwave": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 1
+      },
+      "landslide": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "severe_thunderstorm": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "errors": [
+      {
+        "text": "IMD issues cyclone warning for Puri Balasore and Kendrapara districts",
+        "true": "cyclone",
+        "predicted": "heatwave"
+      },
+      {
+        "text": "Very severe cyclone crosses West Bengal Sundarbans coastline uprooting trees",
+        "true": "cyclone",
+        "predicted": "air_pollution"
+      },
+      {
+        "text": "Coastal evacuation ordered in Ganjam Odisha before cyclone makes landfall",
+        "true": "cyclone",
+        "predicted": "landslide"
+      }
+    ]
+  },
+  "limitations": [
+    "Corpus size (64 samples across 8 primary hazard classes) is intended solely for reproducible CI pipeline verification.",
+    "Does not cover Hindi or regional Indian language headlines without a multilingual encoder.",
+    "ML confidence scores are metadata only and MUST NEVER independently trigger critical emergency alarms."
+  ]
+}
